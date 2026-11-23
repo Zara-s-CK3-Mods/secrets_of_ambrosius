@@ -178,50 +178,8 @@ zz_valyria_magic_visit_library_dragonstone = {
 			should_print_on_complete = yes
 			effect = {
 				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
-				switch = { 
-					trigger = task_contract_location
-					province:496 = { task_contract_taker = { trigger_event = zz_valyria_magic.0011 } } #Constantinople
-					province:2575 = { task_contract_taker = { trigger_event = zz_valyria_magic.0010 } } #Rome
-					province:1503 = { task_contract_taker = { trigger_event = zz_valyria_magic.0012 } } #Canterbury
-					province:1558 = { task_contract_taker = { trigger_event = zz_valyria_magic.0013 } } #Oxford
-					province:2333 = { task_contract_taker = { trigger_event = zz_valyria_magic.0014 } } #Paris
-					province:1534 = { task_contract_taker = { trigger_event = zz_valyria_magic.0015 } } #Cambridge
-					province:2390 = { task_contract_taker = { trigger_event = zz_valyria_magic.0016 } } #Reims
-					province:2577 = { task_contract_taker = { trigger_event = zz_valyria_magic.0017 } } #Vatican
-					province:2482 = { task_contract_taker = { trigger_event = zz_valyria_magic.0018 } } #Milan
-					province:5965 = { task_contract_taker = { trigger_event = zz_valyria_magic.0019 } } #Jerusalem
-					province:2065 = { task_contract_taker = { trigger_event = zz_valyria_magic.0020 } } #Lyon
-					province:2945 = { task_contract_taker = { trigger_event = zz_valyria_magic.0021 } } #Munich
-					province:3158 = { task_contract_taker = { trigger_event = zz_valyria_magic.0022 } } #Berlin
-					province:1919 = { task_contract_taker = { trigger_event = zz_valyria_magic.0023 } } #Toledo
-					province:5910 = { task_contract_taker = { trigger_event = zz_valyria_magic.0024 } } #Antioch
-					province:1606 = { task_contract_taker = { trigger_event = zz_valyria_magic.0025 } } #Durham
-					province:2357 = { task_contract_taker = { trigger_event = zz_valyria_magic.0026 } } #Saint-Denis
-					fallback = {
-						task_contract_taker = {
-							send_interface_toast = {
-								title = poi_magic.visit
-								left_icon = task_contract_taker
-								custom_tooltip = poi_valyria_magic.effect
-								if = { 
-									limit = { 
-										NOT = {
-											has_trait = zz_magister
-										}
-									}
-									trigger_event =  zz_valyria_magic.9000
-									
-								}
-								else = {
-									random = {
-										chance = 75
-										trigger_event =  zz_valyria_magic.9000
-									}
-								}
-							}
-						}
-					}
-				}
+				# Sites are defined in zz_valyria_magic_sites.txt
+				zz_valyria_magic_site_reward_effect = yes
 				task_contract_taker = { task_successful_noncrim_contract_count_effect = yes }
 			}
 		}
@@ -229,50 +187,8 @@ zz_valyria_magic_visit_library_dragonstone = {
 			should_print_on_complete = yes
 			effect = {
 				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
-				switch = { 
-					trigger = task_contract_location
-					province:496 = { task_contract_taker = { trigger_event = zz_valyria_magic.0011 } } #Constantinople
-					province:2575 = { task_contract_taker = { trigger_event = zz_valyria_magic.0010 } } #Rome
-					province:1503 = { task_contract_taker = { trigger_event = zz_valyria_magic.0012 } } #Canterbury
-					province:1558 = { task_contract_taker = { trigger_event = zz_valyria_magic.0013 } } #Oxford
-					province:2333 = { task_contract_taker = { trigger_event = zz_valyria_magic.0014 } } #Paris
-					province:1534 = { task_contract_taker = { trigger_event = zz_valyria_magic.0015 } } #Cambridge
-					province:2390 = { task_contract_taker = { trigger_event = zz_valyria_magic.0016 } } #Reims
-					province:2577 = { task_contract_taker = { trigger_event = zz_valyria_magic.0017 } } #Vatican
-					province:2482 = { task_contract_taker = { trigger_event = zz_valyria_magic.0018 } } #Milan
-					province:5965 = { task_contract_taker = { trigger_event = zz_valyria_magic.0019 } } #Jerusalem
-					province:2065 = { task_contract_taker = { trigger_event = zz_valyria_magic.0020 } } #Lyon
-					province:2945 = { task_contract_taker = { trigger_event = zz_valyria_magic.0021 } } #Munich
-					province:3158 = { task_contract_taker = { trigger_event = zz_valyria_magic.0022 } } #Berlin
-					province:1919 = { task_contract_taker = { trigger_event = zz_valyria_magic.0023 } } #Toledo
-					province:5910 = { task_contract_taker = { trigger_event = zz_valyria_magic.0024 } } #Antioch
-					province:1606 = { task_contract_taker = { trigger_event = zz_valyria_magic.0025 } } #Durham
-					province:2357 = { task_contract_taker = { trigger_event = zz_valyria_magic.0026 } } #Saint-Denis
-					fallback = {
-						task_contract_taker = {
-							send_interface_toast = {
-								title = poi_magic.visit
-								left_icon = task_contract_taker
-								custom_tooltip = poi_valyria_magic.effect
-								if = { 
-									limit = { 
-										NOT = {
-											has_trait = zz_magister
-										}
-									}
-									trigger_event =  zz_valyria_magic.9000
-									
-								}
-								else = {
-									random = {
-										chance = 75
-										trigger_event =  zz_valyria_magic.9000
-									}
-								}
-							}
-						}
-					}
-				}
+				# Sites are defined in zz_valyria_magic_sites.txt
+				zz_valyria_magic_site_reward_effect = yes
 				task_contract_taker = { task_successful_noncrim_contract_count_effect = yes }
 			}
 		}

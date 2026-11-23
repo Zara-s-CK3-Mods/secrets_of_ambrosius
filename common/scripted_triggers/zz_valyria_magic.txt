@@ -1,22 +1,7 @@
-﻿zz_valyria_magic_sites = {
-	OR = {
-		barony ?= title:b_roma #3499
-		barony ?= title:b_constantinople #4415
-		barony ?= title:b_canterbury #77
-		barony ?= title:b_oxford #5
-		barony ?= title:b_paris #1934
-		barony ?= title:b_cambridge # 4939
-		barony ?= title:b_reims #7708
-		barony ?= title:b_vaticano #7713
-		barony ?= title:b_milano # 7559
-		barony ?= title:b_jerusalem # 7351
-		barony ?= title:b_lyon # 7389
-		barony ?= title:b_munchen # 7388
-		barony ?= title:b_berlin # 8062
-		barony ?= title:b_toledo # 8063
-		barony ?= title:b_antiocheia # 8064
-		barony ?= title:b_durham # 8065
-		barony ?= title:b_saint_denis # 8066
+﻿zz_valyria_magic_sites = { # province scope. Sites are defined in scripted_effects/zz_valyria_magic_sites.txt
+	is_key_in_global_variable_map = {
+		name = zz_valyria_magic_sites
+		target = this
 	}
 }
 
@@ -226,18 +211,42 @@ zz_valyria_is_mage_can_teach = {
 }
 
 
+# SPELL = spell memory type. Uses the known spells map (scripted_effects/zz_valyria_known_spells.txt) when the character has one
 zz_valyria_knows_spell = {
-	any_memory = {
-		has_memory_type = $SPELL$
-	}		
+	trigger_if = {
+		limit = { has_variable_map = zz_valyria_known_spells }
+		is_key_in_variable_map = {
+			name = zz_valyria_known_spells
+			target = flag:$SPELL$
+		}
+	}
+	trigger_else = {
+		any_memory = {
+			has_memory_type = $SPELL$
+		}
+	}
+}
+
+# FLAG = an event target holding a spell flag (a memory's var:spell_name). Must not use prev
+zz_valyria_knows_spell_flag_trigger = {
+	trigger_if = {
+		limit = { has_variable_map = zz_valyria_known_spells }
+		is_key_in_variable_map = {
+			name = zz_valyria_known_spells
+			target = $FLAG$
+		}
+	}
+	trigger_else = {
+		any_memory = {
+			var:spell_name ?= $FLAG$
+		}
+	}
 }
 
 zz_valyria_knows_spell_name = {
 	save_temporary_scope_as = spell_known
 	scope:spell_learner = {
-		any_memory = {
-			var:spell_name ?= scope:spell_known
-		}	
+		zz_valyria_knows_spell_flag_trigger = { FLAG = scope:spell_known }	
 	}
 		
 }
@@ -720,9 +729,7 @@ zz_valyria_learn_spell_gui_trigger = {
 		}
 		var:zz_valyria_mystery_magic_learner = { 
 			NOT = {
-				any_memory = {
-					var:spell_name ?= scope:zz_valyria_teach_mystery.var:spell_name
-				}	
+				zz_valyria_knows_spell_flag_trigger = { FLAG = scope:zz_valyria_teach_mystery.var:spell_name }	
 			}
 		}
 	}
@@ -1098,9 +1105,7 @@ zz_valyria_scroll_learn_trigger = {
 		}
 		var:zz_valyria_scroll_learner = {
 			NOT = {
-				any_memory = {
-					has_memory_type = $SPELL$
-				}
+				zz_valyria_knows_spell = { SPELL = $SPELL$ }
 			}
 		}
 	}
@@ -1173,16 +1178,12 @@ zz_magic_list_trigger = {
 zz_valyria_selected_character_check = {
 	save_temporary_scope_as = selected_char
 	ROOT = {
-		NOR = {
-			var:zz_valyria_selected_character_01 ?= scope:selected_char 
-			var:zz_valyria_selected_character_02 ?= scope:selected_char 
-			var:zz_valyria_selected_character_03 ?= scope:selected_char 
-			var:zz_valyria_selected_character_04 ?= scope:selected_char 
-			var:zz_valyria_selected_character_05 ?= scope:selected_char 
-			var:zz_valyria_selected_character_06 ?= scope:selected_char 
-			var:zz_valyria_selected_character_07 ?= scope:selected_char 
+		NOT = {
+			is_value_in_variable_map = {
+				name = zz_valyria_selected_characters
+				target = scope:selected_char
+			}
 		}
-		
 	}
 }
 

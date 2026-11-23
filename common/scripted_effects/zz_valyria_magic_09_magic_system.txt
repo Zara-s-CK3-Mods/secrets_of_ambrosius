@@ -3183,6 +3183,7 @@ zz_add_spell = {
 				zz_valyria_set_spell_values = {MP = zz_valyria_magic_$SPELLSCHOOL$_magic_$NUMBER$_cost SPELLSCHOOL = $SPELLSCHOOL$ NUMBER = $NUMBER$ }
 				save_scope_as = zz_spell
 			}
+			zz_valyria_register_known_spell = { MEMORY = scope:new_memory SPELL = zz_valyria_magic_$SPELLSCHOOL$_magic_$NUMBER$ }
 			
 			scope:activity ?= {
 				add_activity_log_entry = {
@@ -3263,9 +3264,7 @@ zz_valyria_magic_learning_compare_memory = {
 				save_temporary_scope_as = current_spell
 				NOT = {
 					scope:zz_magic_learner = {
-						any_memory = {
-							var:spell_name ?= scope:current_spell.var:spell_name
-						}
+						zz_valyria_knows_spell_flag_trigger = { FLAG = scope:current_spell.var:spell_name }
 					}
 				}
 			}
@@ -3429,9 +3428,14 @@ zz_copy_memories = {
 
 zz_even_if_dead_add_to_list = {
 	root = {
-		add_to_variable_list = {
-			name = zz_valyria_possible_characters
-			target = prev
+		if = {
+			limit = {
+				NOT = { is_target_in_variable_list = { name = zz_valyria_possible_characters target = prev } }
+			}
+			add_to_variable_list = {
+				name = zz_valyria_possible_characters
+				target = prev
+			}
 		}
 		if = {
 			limit = {
@@ -3867,6 +3871,7 @@ zz_buld_global_list_effect = {
 	zz_valyria_fire_magic_list = yes 
 	zz_valyria_water_magic_list = yes
 	zz_valyria_spell_master_magic_list = yes
+	zz_valyria_build_magic_sites_effect = yes
 }
 
 zz_valyria_blood_magic_list = { 

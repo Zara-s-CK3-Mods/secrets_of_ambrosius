@@ -1,4 +1,4 @@
 ﻿l_english:
- TOP_BAR_VERSION:2 "Game Version: [GetGameVersionInfo]\nMP Checksum: [GetMPChecksum|V] $MODIFIED_CHECKSUM$ [GetRandomLogInfo] $AGOT_VERSION_BUILD$ $SOTHM_VERSION_NUMBER$"
+ TOP_BAR_VERSION:2 "Game Version: [GetGameVersionInfo]\nMP Checksum: [GetMPChecksum|V] $MODIFIED_CHECKSUM$ [GetRandomLogInfo]$SOTHM_VERSION_NUMBER$"
  #AGOT Modified
- VERSION_SHORT:2 "[GetGameVersionInfoShort], Checksum: [GetMPChecksum] $MODIFIED_CHECKSUM$ $AGOT_VERSION_BUILD$ $SOTHM_VERSION_NUMBER$"
+ VERSION_SHORT:2 "[GetGameVersionInfoShort], Checksum: [GetMPChecksum] $MODIFIED_CHECKSUM$$SOTHM_VERSION_NUMBER$"

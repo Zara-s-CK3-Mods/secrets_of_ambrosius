@@ -4100,7 +4100,7 @@ zz_valyria_magic_dream_magic.060 = {
 	lower_center_portrait = scope:recipient
 	immediate = {
 		zz_valyria_dream_magic_relation_list = yes 
-		zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_liege_ruler = yes
+		zz_valyria_opinion_spell_target_list = yes
 	}
 	widgets = {
 		widget = {
@@ -4232,7 +4232,7 @@ zz_valyria_magic_dream_magic.062 = {
 	}
 	lower_center_portrait = scope:recipient
 	immediate = {
-		zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_liege_ruler = yes
+		zz_valyria_opinion_spell_target_list = yes
 	}
 	widgets = {
 		widget = {
@@ -4348,7 +4348,7 @@ zz_valyria_magic_dream_magic.064 = {
 	}
 	lower_center_portrait = scope:recipient
 	immediate = {
-		zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_liege_ruler = yes
+		zz_valyria_opinion_spell_target_list = yes
 	}
 	widgets = {
 		widget = {
@@ -4406,7 +4406,7 @@ zz_valyria_magic_dream_magic.065 = {
 	}
 	lower_center_portrait = scope:recipient
 	immediate = {
-		zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_liege_ruler = yes
+		zz_valyria_opinion_spell_target_list = yes
 	}
 	widgets = {
 		widget = {
